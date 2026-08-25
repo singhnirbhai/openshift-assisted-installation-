@@ -1,4 +1,4 @@
-# openshift-assisted-installation-
+
 
 # OpenShift Cluster Installation using Red Hat Assisted Installer
 
