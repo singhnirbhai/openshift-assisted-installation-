@@ -153,3 +153,5 @@ Once installation completes:
   ## /etc/hosts entry very very important 
 
   api and ip address put inside the /etc/hosts file file is mandatory 
+ ## EXAMPLE
+ 192.168.9.130 api.grrassolutions.example.com oauth-openshift.apps.grrassolutions.example.com console-openshift-console.apps.grrassolutions.example.com
