@@ -149,4 +149,7 @@ Once installation completes:
 - SNO (Single Node OpenShift) is suitable for edge/lab/dev use cases; production clusters typically use 3+ control plane nodes.
 - DNS records for the base domain must resolve correctly before/after installation for cluster access to work.
 - Keep the discovery ISO, ISO URL, and kubeconfig files secure — do **not** commit them to this repository.
-  
+
+  ## /etc/hosts entry very very important 
+
+  api and ip address put inside the /etc/hosts file file is mandatory 
