@@ -19,13 +19,9 @@ Cluster name used in this example: `grrassolutions`
 
 ## Steps
 
-### 1. Open Assisted Installer
+### 1. Cluster Details
 
-Go to **Red Hat Hybrid Cloud Console → OpenShift → Resources → Assisted Installer**, then click **Create cluster**.
-
-### 2. Cluster Details
-
-Fill in the cluster configuration:
+Go to **Red Hat Hybrid Cloud Console → OpenShift → Resources → Assisted Installer**, click **Create cluster**, and fill in the cluster configuration:
 
 | Field | Example value |
 |---|---|
@@ -44,17 +40,44 @@ Fill in the cluster configuration:
 
 Click **Next**.
 
-### 3. Operators
+![Cluster Details](images/01-cluster-details.png)
+
+### 2. Operators
 
 Optionally select any Operators/bundles to pre-install (e.g. OpenShift Virtualization, OpenShift Data Foundation). Skip this step if none are needed — click **Next** with `0 selected`.
 
-### 4. Host Discovery
+![Operators](images/02-operators.png)
 
-Generate and download the **Discovery ISO**. Boot your target host(s) using this ISO (via USB, virtual CD-ROM, or PXE). Once booted, the host(s) will automatically register and appear in the console for role assignment.
+### 3. Host Discovery
+
+Click **Add host** to begin registering machines to the cluster. Initially the Host Inventory table is empty and shows **"Waiting for host..."** until a machine boots with the discovery ISO.
+
+`Run workloads on control plane nodes` is enabled by default for single-node setups.
+
+![Host Discovery](images/03-host-discovery.png)
+
+### 4. Generate the Discovery ISO
+
+In the **Add host** dialog:
+
+1. Copy the **Discovery ISO URL**, or use the provided `wget` command to download it directly.
+2. Write the ISO to a USB drive or attach it as virtual media, then boot the target host from it.
+3. Keep the media connected throughout installation and set the host to boot **only once** from it.
+4. Booted hosts appear automatically in the Host Inventory table after a few minutes.
+
+> ⚠️ Never share your downloaded Discovery ISO URL — it can expose credentials and personal data.
+
+![Add Host / Discovery ISO](images/04-add-host-discovery-iso.png)
 
 ### 5. Storage
 
-Review and configure storage settings for the discovered host(s).
+Once the host registers, review its storage details. In this example, host `00-0c-29-4d-93-b3` (Control plane node, Worker) shows as **Ready** with `107.37 GB` total storage and 2 disks.
+
+> ⚠️ All bootable disks (except read-only ones) will be formatted during installation — back up any critical data first.
+
+Click **Next**.
+
+![Storage](images/05-storage.png)
 
 ### 6. Networking
 
@@ -62,19 +85,18 @@ Configure networking:
 
 | Field | Example value |
 |---|---|
-| Networking management type | User-managed networking |
-| Stack type | IPv4 |
-| Machine networks CIDR | `192.168.9.0/24` |
-| Cluster network CIDR | `10.128.0.0/14` |
-| Cluster network host prefix | `23` |
-| Service network CIDR | `172.30.0.0/16` |
-| Networking type | Open Virtual Networking (OVN) |
+| Network Management | User-managed networking |
+| Networking stack type | IPv4 |
+| Network type | Open Virtual Networking (OVN) |
+| Machine network | `192.168.9.0/24` |
 
-### 7. Custom Manifests (optional)
+The Host Inventory table confirms the node's active NIC (`ens160`), IPv4 address (`192.168.9.130/24`), and MAC address, with status **Ready**.
 
-Add any custom Kubernetes manifests to apply during installation, if required.
+Click **Next**.
 
-### 8. Review and Create
+![Networking](images/06-networking.png)
+
+### 7. Review and Create
 
 On the **Review and create** page, verify:
 
@@ -94,7 +116,9 @@ Example host inventory from this setup:
 
 Click **Install cluster** to begin.
 
-### 9. Monitor Installation Progress
+![Review and Create](images/07-review-and-create.png)
+
+### 8. Monitor Installation Progress
 
 After clicking install, the **Installation progress** page shows real-time status:
 
@@ -109,7 +133,9 @@ Available actions during installation:
 - **View cluster events** — live event log
 - **Download Installation Logs**
 
-### 10. Access the Cluster
+![Installation Progress](images/08-installation-progress.png)
+
+### 9. Access the Cluster
 
 Once installation completes:
 
@@ -122,6 +148,5 @@ Once installation completes:
 
 - SNO (Single Node OpenShift) is suitable for edge/lab/dev use cases; production clusters typically use 3+ control plane nodes.
 - DNS records for the base domain must resolve correctly before/after installation for cluster access to work.
-- Keep the discovery ISO and kubeconfig files secure — do **not** commit them to this repository.
-
+- Keep the discovery ISO, ISO URL, and kubeconfig files secure — do **not** commit them to this repository.
   
